@@ -44,6 +44,9 @@
 
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-200 font-['Inter'] antialiased selection:bg-indigo-600 selection:text-white">
 
+  <!-- Barra de progresso do scroll -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] w-0 bg-gradient-to-r from-indigo-600 via-violet-500 to-emerald-400 z-[120] transition-[width] duration-75"></div>
+
   <!-- Navbar -->
   <nav id="navbar"
     class="fixed top-0 w-full z-[100] transition-all duration-300 border-b border-transparent py-4 bg-white/70 dark:bg-slate-950/60 backdrop-blur-xl">
@@ -52,7 +55,6 @@
       <a href="#home" class="flex items-center gap-3 group" aria-label="Início">
         <div
           class="relative w-10 h-10 bg-gradient-to-br from-indigo-600 to-violet-600 rounded-xl flex items-center justify-center group-hover:rotate-6 group-hover:scale-105 transition-all duration-300 shadow-lg shadow-indigo-500/25">
-          <!-- Caso queira usar imagem/SVG de logo no futuro, substitua o <span> abaixo -->
           <span class="text-white font-black text-base tracking-tighter">M</span>
           <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-400 border-2 border-white dark:border-slate-950 rounded-full"></span>
         </div>
@@ -86,7 +88,6 @@
   <!-- Hero Section -->
   <section id="home"
     class="relative min-h-screen flex items-center justify-center overflow-hidden pt-32 pb-20 lg:pt-24">
-    <!-- Background Blobs + Grid sutil -->
     <div class="absolute inset-0 overflow-hidden pointer-events-none">
       <div class="bg-grid-pattern absolute inset-0 opacity-[0.03] dark:opacity-[0.06]"></div>
       <div
@@ -98,8 +99,7 @@
     </div>
 
     <div class="relative z-10 max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-      <!-- Foto / Card -->
-      <div class="order-1 lg:order-2 flex justify-center reveal">
+      <div class="order-1 lg:order-2 flex justify-center" data-reveal="scale">
         <div class="relative group animate-float">
           <div
             class="absolute -inset-2 bg-gradient-to-r from-indigo-500 via-violet-500 to-emerald-500 rounded-3xl blur-2xl opacity-25 group-hover:opacity-40 transition-opacity duration-700">
@@ -128,8 +128,7 @@
         </div>
       </div>
 
-      <!-- Texto Principal -->
-      <div class="space-y-6 lg:space-y-8 order-2 lg:order-1 text-center lg:text-left reveal">
+      <div class="space-y-6 lg:space-y-8 order-2 lg:order-1 text-center lg:text-left" data-reveal="left">
         <div
           class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
           <span class="relative flex h-2.5 w-2.5">
@@ -192,30 +191,30 @@
 
   <!-- Métricas / Highlights Bar -->
   <section class="py-12 bg-white dark:bg-slate-900/40 border-y border-slate-200 dark:border-slate-900">
-    <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 lg:grid-cols-4 gap-8 reveal">
-      <div class="text-center group">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 lg:grid-cols-4 gap-8" data-reveal-group>
+      <div class="text-center group" data-reveal-item>
         <div class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white group-hover:text-indigo-600 transition-colors">Full Stack</div>
         <div class="text-[10px] sm:text-xs text-slate-500 uppercase tracking-widest mt-1">Java • Node • Angular</div>
       </div>
-      <div class="text-center border-l border-slate-200 dark:border-slate-800 group">
+      <div class="text-center border-l border-slate-200 dark:border-slate-800 group" data-reveal-item>
         <div class="text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400">Angular 17</div>
         <div class="text-[10px] sm:text-xs text-slate-500 uppercase tracking-widest mt-1">Migration Expert</div>
       </div>
-      <div class="text-center border-l border-slate-200 dark:border-slate-800 group">
+      <div class="text-center border-l border-slate-200 dark:border-slate-800 group" data-reveal-item>
         <div class="text-2xl sm:text-3xl font-black text-indigo-600 dark:text-indigo-400">K8s & Docker</div>
         <div class="text-[10px] sm:text-xs text-slate-500 uppercase tracking-widest mt-1">DevOps / Containers</div>
       </div>
-      <div class="text-center border-l border-slate-200 dark:border-slate-800 group">
+      <div class="text-center border-l border-slate-200 dark:border-slate-800 group" data-reveal-item>
         <div class="text-2xl sm:text-3xl font-black text-violet-600 dark:text-violet-400">RabbitMQ</div>
         <div class="text-[10px] sm:text-xs text-slate-500 uppercase tracking-widest mt-1">Mensageria Assíncrona</div>
       </div>
     </div>
   </section>
 
-  <!-- PROJETO EM DESTAQUE (Featured Case Study) -->
+  <!-- PROJETO EM DESTAQUE (Case Study com Imagem, Descrição, Arquitetura e Estrutura) -->
   <section id="featured" class="py-24 relative overflow-hidden">
     <div class="max-w-7xl mx-auto px-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4" data-reveal="up">
         <div>
           <span class="inline-flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-mono text-xs uppercase tracking-[0.25em] font-bold mb-2">
             <i data-feather="star" class="w-4 h-4"></i> Projeto em Destaque
@@ -223,116 +222,120 @@
           <h2 class="text-3xl lg:text-5xl font-black text-slate-900 dark:text-white tracking-tight">
             Desafio Microsserviços Node.js
           </h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">
+            Desafio prático inspirado em evento da Rocketseat • Comunicação assíncrona, consistência eventual e observabilidade.
+          </p>
         </div>
-        <a href="https://github.com/Matheusleal98/desafio-microsservicos-nodejs" target="_blank" rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-xl font-bold text-sm hover:opacity-90 transition-all w-fit shadow-lg">
-          <i data-feather="github" class="w-4 h-4"></i> Acessar Repositório
-        </a>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="openProjectModal()"
+            class="inline-flex items-center gap-2 px-4 py-2.5 bg-indigo-600/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30 rounded-xl font-bold text-sm hover:bg-indigo-600 hover:text-white transition-all">
+            <i data-feather="terminal" class="w-4 h-4"></i> Como Executar
+          </button>
+          <a href="https://github.com/Matheusleal98/desafio-microsservicos-nodejs" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-xl font-bold text-sm hover:opacity-90 transition-all shadow-lg">
+            <i data-feather="github" class="w-4 h-4"></i> Repositório
+          </a>
+        </div>
       </div>
 
-      <div class="grid lg:grid-cols-12 gap-8 items-stretch reveal">
-        <!-- Card Principal com Arquitetura Visual -->
-        <div class="lg:col-span-7 p-8 bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-xl relative overflow-hidden flex flex-col justify-between">
-          <div class="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <article class="bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden shadow-2xl" data-reveal="up">
+        <div class="grid lg:grid-cols-12">
+          <!-- Coluna Visual / Imagem do Projeto -->
+          <div class="lg:col-span-6 relative bg-slate-950 border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800 p-6 sm:p-8 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+              </div>
+              <span class="text-[11px] font-mono text-slate-400">architecture & observability</span>
+            </div>
 
-          <div>
-            <p class="text-slate-600 dark:text-slate-300 text-base leading-relaxed mb-8">
-              Implementação de dois microsserviços independentes em <strong>Node.js & TypeScript</strong>, explorando comunicação assíncrona, consistência eventual, replicação de dados, observabilidade e isolamento de bancos de dados PostgreSQL.
-            </p>
+            <div class="relative rounded-2xl overflow-hidden border border-slate-800 bg-slate-900 aspect-[16/10] group">
+              <img
+                src="./assets/desafio-microsservicos-preview.png"
+                alt="Arquitetura do Desafio Microsserviços Node.js com app-orders, RabbitMQ, app-invoices e Grafana"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                onerror="this.classList.add('hidden'); document.getElementById('featured-fallback').classList.remove('hidden');"
+              />
 
-            <!-- Diagrama Visual Interativo da Arquitetura -->
-            <div class="p-6 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl mb-8">
-              <p class="text-[10px] font-mono uppercase tracking-widest text-slate-400 mb-5 text-center font-bold">Fluxo de Arquitetura Distribuída</p>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center text-center">
-                <!-- app-orders -->
-                <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-indigo-500/30 shadow-sm hover:-translate-y-1 transition-transform">
-                  <i data-feather="shopping-cart" class="w-6 h-6 text-indigo-500 mx-auto mb-2"></i>
-                  <h4 class="font-mono font-bold text-sm text-slate-900 dark:text-white">app-orders</h4>
-                  <p class="text-[11px] text-slate-500 mt-1">Pedidos • Postgres :5432</p>
-                  <span class="inline-block mt-2 text-[9px] font-mono px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">Drizzle ORM</span>
-                </div>
-
-                <!-- RabbitMQ Bridge -->
-                <div class="flex flex-col items-center justify-center py-2">
-                  <div class="w-12 h-12 rounded-full bg-orange-500/10 border border-orange-500/30 flex items-center justify-center mb-1 animate-pulse-slow">
-                    <i data-feather="repeat" class="w-5 h-5 text-orange-500"></i>
+              <!-- Fallback visual caso a imagem ainda não exista em ./assets/ -->
+              <div id="featured-fallback" class="hidden w-full h-full p-5 flex flex-col justify-between bg-gradient-to-br from-slate-900 via-slate-950 to-indigo-950/60">
+                <div class="grid grid-cols-3 gap-3 items-center text-center my-auto">
+                  <div class="p-3 rounded-xl bg-slate-900/90 border border-indigo-500/40">
+                    <p class="font-mono text-xs font-bold text-indigo-400">app-orders</p>
+                    <p class="text-[10px] text-slate-400 mt-1">Postgres :5432</p>
                   </div>
-                  <span class="font-mono text-xs font-bold text-orange-600 dark:text-orange-400">RabbitMQ</span>
-                  <span class="text-[10px] text-slate-400">Eventos Assíncronos</span>
+                  <div class="flex flex-col items-center">
+                    <span class="px-2.5 py-1 rounded-full bg-orange-500/15 border border-orange-500/40 font-mono text-[11px] font-bold text-orange-400">RabbitMQ</span>
+                    <span class="text-[10px] text-slate-400 mt-1">Async Events</span>
+                  </div>
+                  <div class="p-3 rounded-xl bg-slate-900/90 border border-emerald-500/40">
+                    <p class="font-mono text-xs font-bold text-emerald-400">app-invoices</p>
+                    <p class="text-[10px] text-slate-400 mt-1">Postgres :5433</p>
+                  </div>
                 </div>
-
-                <!-- app-invoices -->
-                <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-emerald-500/30 shadow-sm hover:-translate-y-1 transition-transform">
-                  <i data-feather="file-text" class="w-6 h-6 text-emerald-500 mx-auto mb-2"></i>
-                  <h4 class="font-mono font-bold text-sm text-slate-900 dark:text-white">app-invoices</h4>
-                  <p class="text-[11px] text-slate-500 mt-1">Faturas • Postgres :5433</p>
-                  <span class="inline-block mt-2 text-[9px] font-mono px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">Drizzle ORM</span>
+                <div class="flex flex-wrap justify-center gap-3 text-[10px] font-mono text-slate-300 border-t border-slate-800 pt-3">
+                  <span>Logs Estruturados</span>
+                  <span>•</span>
+                  <span>Tracing Distribuído</span>
+                  <span>•</span>
+                  <span>Grafana</span>
                 </div>
               </div>
-              <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap justify-center gap-4 text-[11px] font-mono text-slate-500 dark:text-slate-400">
-                <span class="flex items-center gap-1.5"><i data-feather="activity" class="w-3.5 h-3.5 text-amber-500"></i> Grafana Métricas</span>
-                <span class="flex items-center gap-1.5"><i data-feather="terminal" class="w-3.5 h-3.5 text-indigo-500"></i> Logs Estruturados</span>
-                <span class="flex items-center gap-1.5"><i data-feather="git-branch" class="w-3.5 h-3.5 text-emerald-500"></i> Tracing Distribuído</span>
-              </div>
+            </div>
+
+            <!-- Estrutura de pastas -->
+            <div class="mt-5 p-4 rounded-2xl bg-slate-900/90 border border-slate-800 font-mono text-xs text-slate-300">
+              <p class="text-slate-400 mb-1">desafio-microsservicos-nodejs/</p>
+              <p class="pl-3">├── <span class="text-indigo-400">app-orders</span>     <span class="text-slate-500"># Microsserviço de pedidos</span></p>
+              <p class="pl-3">└── <span class="text-emerald-400">app-invoices</span>   <span class="text-slate-500"># Microsserviço de faturas</span></p>
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center justify-between gap-4">
-            <div class="flex flex-wrap gap-2">
-              <span class="badge">Node.js</span>
-              <span class="badge">TypeScript</span>
-              <span class="badge">PostgreSQL</span>
-              <span class="badge">Drizzle ORM</span>
-              <span class="badge">RabbitMQ</span>
-              <span class="badge">Docker</span>
-              <span class="badge">Grafana</span>
-            </div>
-            <button onclick="openProjectModal()"
-              class="inline-flex items-center gap-2 text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
-              Ver guia de execução e detalhes <i data-feather="arrow-right" class="w-4 h-4"></i>
-            </button>
-          </div>
-        </div>
+          <!-- Coluna Descrição, Conceitos e Stack -->
+          <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <h3 class="text-2xl font-black text-slate-900 dark:text-white">Visão Geral & Arquitetura</h3>
+              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                Implementação de dois microsserviços independentes em <strong>Node.js</strong> e <strong>TypeScript</strong> para explorar comunicação assíncrona, consistência eventual, mensageria, observabilidade e isolamento de dados.
+              </p>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Cada serviço possui banco <strong>PostgreSQL</strong> isolado, <strong>Dockerfile</strong> próprio, migrations com <strong>Drizzle ORM</strong> e troca de eventos via <strong>RabbitMQ</strong>, com logs estruturados, tracing distribuído e métricas no <strong>Grafana</strong>.
+              </p>
 
-        <!-- Card Lateral de Conceitos e Diferenciais -->
-        <div class="lg:col-span-5 grid grid-cols-1 gap-4">
-          <div class="p-6 bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm hover-lift">
-            <div class="flex items-start gap-4">
-              <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 flex items-center justify-center shrink-0">
-                <i data-feather="database" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
-              </div>
-              <div>
-                <h4 class="font-bold text-slate-900 dark:text-white mb-1">Isolamento & Replicação</h4>
-                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Cada serviço gerencia seu próprio PostgreSQL em container Docker isolado (portas 5432 e 5433) com migrations via Drizzle ORM.</p>
+              <div class="grid sm:grid-cols-2 gap-3 pt-2" data-reveal-group>
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800" data-reveal-item>
+                  <p class="text-xs font-bold text-slate-900 dark:text-white">Isolamento & Replicação</p>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Bancos isolados nas portas 5432 e 5433.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800" data-reveal-item>
+                  <p class="text-xs font-bold text-slate-900 dark:text-white">Observabilidade Total</p>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Tracing distribuído + Grafana dashboards.</p>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="p-6 bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm hover-lift">
-            <div class="flex items-start gap-4">
-              <div class="w-10 h-10 rounded-xl bg-orange-50 dark:bg-orange-500/10 flex items-center justify-center shrink-0">
-                <i data-feather="zap" class="w-5 h-5 text-orange-600 dark:text-orange-400"></i>
+            <div class="space-y-4 pt-2 border-t border-slate-200 dark:border-slate-800">
+              <div class="flex flex-wrap gap-2">
+                <span class="badge">Node.js</span>
+                <span class="badge">TypeScript</span>
+                <span class="badge">PostgreSQL</span>
+                <span class="badge">Drizzle ORM</span>
+                <span class="badge">RabbitMQ</span>
+                <span class="badge">Docker & Compose</span>
+                <span class="badge">Grafana</span>
               </div>
-              <div>
-                <h4 class="font-bold text-slate-900 dark:text-white mb-1">Consistência Eventual</h4>
-                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Comunicação assíncrona desacoplada através de filas RabbitMQ, garantindo resiliência mesmo em picos de tráfego ou indisponibilidade temporária.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="p-6 bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm hover-lift">
-            <div class="flex items-start gap-4">
-              <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 flex items-center justify-center shrink-0">
-                <i data-feather="bar-chart-2" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>
-              </div>
-              <div>
-                <h4 class="font-bold text-slate-900 dark:text-white mb-1">Observabilidade Ponta a Ponta</h4>
-                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Logs estruturados, tracing distribuído e métricas expostas no Grafana para rastrear o fluxo de eventos e identificar gargalos.</p>
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <span class="text-xs font-mono text-slate-500">Status: Arquitetura & Observabilidade</span>
+                <button onclick="openProjectModal()" class="text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1.5">
+                  Ver passo a passo <i data-feather="arrow-right" class="w-4 h-4"></i>
+                </button>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      </article>
     </div>
   </section>
 
@@ -340,7 +343,7 @@
   <section id="about" class="py-24 relative overflow-hidden bg-white dark:bg-slate-900/20 border-t border-slate-200 dark:border-slate-900">
     <div class="max-w-7xl mx-auto px-6">
       <div class="grid lg:grid-cols-2 gap-16 items-start">
-        <div class="space-y-6 text-center lg:text-left reveal">
+        <div class="space-y-6 text-center lg:text-left" data-reveal="left">
           <h2 class="text-indigo-600 dark:text-indigo-400 font-mono text-sm tracking-[0.3em] uppercase font-bold">Trajetória</h2>
           <h3 class="text-3xl lg:text-5xl font-black text-slate-900 dark:text-white leading-tight">
             Engenharia de Software com foco em <span class="text-indigo-600 dark:text-indigo-400">Escalabilidade</span>
@@ -352,29 +355,29 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 reveal">
-          <div class="p-6 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl hover-lift">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" data-reveal-group>
+          <div class="p-6 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl hover-lift" data-reveal-item>
             <div class="w-12 h-12 bg-indigo-50 dark:bg-indigo-500/10 rounded-xl flex items-center justify-center mb-4">
               <i data-feather="terminal" class="text-indigo-600 dark:text-indigo-400"></i>
             </div>
             <h4 class="text-slate-900 dark:text-white font-bold mb-2">Backend</h4>
             <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Desenvolvimento robusto com Java 17/21, Spring Boot 3 e Node.js.</p>
           </div>
-          <div class="p-6 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl hover-lift">
+          <div class="p-6 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl hover-lift" data-reveal-item>
             <div class="w-12 h-12 bg-emerald-50 dark:bg-emerald-500/10 rounded-xl flex items-center justify-center mb-4">
               <i data-feather="cpu" class="text-emerald-600 dark:text-emerald-400"></i>
             </div>
             <h4 class="text-slate-900 dark:text-white font-bold mb-2">DevOps & Cloud</h4>
             <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Containerização com Docker, Compose e orquestração via Kubernetes.</p>
           </div>
-          <div class="p-6 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl hover-lift">
+          <div class="p-6 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl hover-lift" data-reveal-item>
             <div class="w-12 h-12 bg-violet-50 dark:bg-violet-500/10 rounded-xl flex items-center justify-center mb-4">
               <i data-feather="layout" class="text-violet-600 dark:text-violet-400"></i>
             </div>
             <h4 class="text-slate-900 dark:text-white font-bold mb-2">Frontend Moderno</h4>
             <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Migração para Angular 17+ com arquitetura reativa e Tailwind CSS.</p>
           </div>
-          <div class="p-6 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl hover-lift">
+          <div class="p-6 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl hover-lift" data-reveal-item>
             <div class="w-12 h-12 bg-orange-50 dark:bg-orange-500/10 rounded-xl flex items-center justify-center mb-4">
               <i data-feather="database" class="text-orange-600 dark:text-orange-400"></i>
             </div>
@@ -388,14 +391,13 @@
 
   <!-- Outros Projetos / Repositórios -->
   <section id="projects" class="py-24 px-6 max-w-7xl mx-auto">
-    <div class="mb-12 text-center lg:text-left reveal">
+    <div class="mb-12 text-center lg:text-left" data-reveal="up">
       <h2 class="text-indigo-600 dark:text-indigo-400 font-mono text-sm mb-2 tracking-[0.25em] uppercase font-bold">Portfólio</h2>
       <h3 class="text-3xl font-black text-slate-900 dark:text-white">Outros Projetos & Repositórios</h3>
     </div>
 
-    <div id="projects-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
-      <!-- Preenchido dinamicamente via JS ou adicione seus cards aqui -->
-      <div class="p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl hover:border-indigo-500 transition-all flex flex-col justify-between shadow-sm hover-lift">
+    <div id="projects-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" data-reveal-group>
+      <div class="p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl hover:border-indigo-500 transition-all flex flex-col justify-between shadow-sm hover-lift" data-reveal-item>
         <div>
           <div class="flex justify-between items-start mb-4">
             <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 flex items-center justify-center">
@@ -404,7 +406,7 @@
             <a href="https://github.com/Matheusleal98/desafio-microsservicos-nodejs" target="_blank" rel="noopener noreferrer"
               class="text-slate-400 hover:text-indigo-600 transition-colors"><i data-feather="github" class="w-5 h-5"></i></a>
           </div>
-          <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Microservices System</h4>
+          <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Desafio Microsserviços Node.js</h4>
           <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">Arquitetura resiliente com RabbitMQ, Docker, Drizzle ORM e observabilidade no Grafana.</p>
         </div>
         <div class="flex flex-wrap gap-2">
@@ -476,15 +478,15 @@ npm run migrate && npm run dev</pre>
 
   <!-- Footer -->
   <footer id="contact" class="py-20 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-900 text-center">
-    <div class="max-w-7xl mx-auto px-6 space-y-12 reveal">
+    <div class="max-w-7xl mx-auto px-6 space-y-12" data-reveal="up">
       <div class="space-y-4">
         <h3 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white">
           Vamos construir algo <span class="text-indigo-600 dark:text-indigo-400">grande</span>?
         </h3>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-5 gap-4 max-w-6xl mx-auto">
-        <a href="https://github.com/Matheusleal98" target="_blank" rel="noopener noreferrer"
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-4 max-w-6xl mx-auto" data-reveal-group>
+        <a href="https://github.com/Matheusleal98" target="_blank" rel="noopener noreferrer" data-reveal-item
           class="group p-5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex items-center gap-4">
           <div class="w-10 h-10 bg-slate-200/70 dark:bg-slate-800 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform shrink-0">
             <i data-feather="github" class="w-5 h-5 text-slate-700 dark:text-slate-300"></i>
@@ -495,7 +497,7 @@ npm run migrate && npm run dev</pre>
           </div>
         </a>
 
-        <div class="md:col-span-2 group relative p-5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl hover:shadow-xl hover:border-indigo-500/50 transition-all duration-300 flex items-center gap-4 overflow-hidden">
+        <div data-reveal-item class="md:col-span-2 group relative p-5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl hover:shadow-xl hover:border-indigo-500/50 transition-all duration-300 flex items-center gap-4 overflow-hidden">
           <div class="w-10 h-10 bg-indigo-100 dark:bg-indigo-500/10 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform relative z-10 shrink-0">
             <i data-feather="mail" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
           </div>
@@ -510,7 +512,7 @@ npm run migrate && npm run dev</pre>
           </button>
         </div>
 
-        <a href="https://linkedin.com/in/matheusleal98/" target="_blank" rel="noopener noreferrer"
+        <a href="https://linkedin.com/in/matheusleal98/" target="_blank" rel="noopener noreferrer" data-reveal-item
           class="group p-5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex items-center gap-4">
           <div class="w-10 h-10 bg-blue-100 dark:bg-blue-500/10 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform shrink-0">
             <i data-feather="linkedin" class="w-5 h-5 text-blue-600 dark:text-blue-400"></i>
@@ -521,7 +523,7 @@ npm run migrate && npm run dev</pre>
           </div>
         </a>
 
-        <a href="./assets/curriculo.pdf" target="_blank"
+        <a href="./assets/curriculo.pdf" target="_blank" data-reveal-item
           class="group p-5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl hover:shadow-xl hover:border-emerald-500/50 hover:-translate-y-1 transition-all duration-300 flex items-center gap-4">
           <div class="w-10 h-10 bg-emerald-100 dark:bg-emerald-500/10 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform shrink-0">
             <i data-feather="file-text" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>
@@ -534,7 +536,7 @@ npm run migrate && npm run dev</pre>
       </div>
 
       <p class="text-[10px] font-mono text-slate-500 uppercase tracking-[0.3em] pt-10 border-t border-slate-200 dark:border-slate-900">
-        © 2027 Matheus Leal — Brasília, DF
+        © 2026 Matheus Leal — Brasília, DF
       </p>
     </div>
   </footer>
