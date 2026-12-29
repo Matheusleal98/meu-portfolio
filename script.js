@@ -1,4 +1,3 @@
-// Inicializa ícones Feather
 feather.replace();
 
 // Tema Dark / Light com persistência
@@ -7,13 +6,8 @@ const themeToggle = document.getElementById("theme-toggle");
 const themeIcon = document.getElementById("theme-icon");
 
 function applyTheme(isDark) {
-  if (isDark) {
-    html.classList.add("dark");
-    themeIcon.setAttribute("data-feather", "sun");
-  } else {
-    html.classList.remove("dark");
-    themeIcon.setAttribute("data-feather", "moon");
-  }
+  html.classList.toggle("dark", isDark);
+  themeIcon.setAttribute("data-feather", isDark ? "sun" : "moon");
   feather.replace();
 }
 
@@ -27,32 +21,52 @@ themeToggle.addEventListener("click", () => {
   applyTheme(isDark);
 });
 
-// Navbar border/shadow ao rolar
+// Navbar + Barra de progresso do scroll
 const navbar = document.getElementById("navbar");
-window.addEventListener("scroll", () => {
-  if (window.scrollY > 30) {
+const progressBar = document.getElementById("scroll-progress");
+
+function updateScrollUI() {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+
+  if (progressBar) progressBar.style.width = `${progress}%`;
+
+  if (scrollTop > 30) {
     navbar.classList.add("border-slate-200", "dark:border-slate-800/80", "shadow-sm");
     navbar.classList.remove("border-transparent");
   } else {
     navbar.classList.remove("border-slate-200", "dark:border-slate-800/80", "shadow-sm");
     navbar.classList.add("border-transparent");
   }
+}
+
+window.addEventListener("scroll", updateScrollUI, { passive: true });
+updateScrollUI();
+
+// Stagger automático em grupos
+document.querySelectorAll("[data-reveal-group]").forEach((group) => {
+  group.querySelectorAll("[data-reveal-item]").forEach((item, index) => {
+    item.style.setProperty("--reveal-delay", `${index * 90}ms`);
+  });
 });
 
-// Animação Reveal on Scroll
-const revealElements = document.querySelectorAll(".reveal");
+// Observer de scroll reveals
 const revealObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        entry.target.classList.add("active");
+        entry.target.classList.add("is-visible");
         revealObserver.unobserve(entry.target);
       }
     });
   },
-  { threshold: 0.12 }
+  { threshold: 0.14, rootMargin: "0px 0px -40px 0px" }
 );
-revealElements.forEach((el) => revealObserver.observe(el));
+
+document.querySelectorAll("[data-reveal], [data-reveal-group]").forEach((el) => {
+  revealObserver.observe(el);
+});
 
 // Copiar e-mail com feedback visual
 function copyEmail() {
@@ -84,4 +98,10 @@ function closeProjectModal() {
 
 modal.addEventListener("click", (e) => {
   if (e.target === modal) closeProjectModal();
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !modal.classList.contains("hidden")) {
+    closeProjectModal();
+  }
 });
